@@ -22,6 +22,8 @@ Claude Code.
   referenciado por `statusLine.command` em `~/.claude/settings.json`.
 - `src/setup.ts`: instala os links, com dry-run e backup automático.
 - `src/doctor.ts`: valida links, instruções e estrutura das skills.
+- `arquivo/`: subagentes e perfis aposentados (`AGENTES.md`), guardados só para
+  consulta; não são instalados pelo setup.
 
 ## Instalação
 
