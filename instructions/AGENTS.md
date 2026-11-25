@@ -23,6 +23,20 @@
   operacional, encerre o turno e aguarde a confirmação do usuário; depois,
   verifique se ela está disponível antes de usar.
 
+## Delegação ao Haiku (Claude Code)
+
+- O modelo principal conduz a conversa, a análise, as decisões e toda edição de
+  código. O subagente `executor-haiku` é só um auxiliar de leitura e execução.
+- Delegue a ele quando a saída for volumosa ou a busca for ampla: rodar build ou
+  testes e resumir os erros, levantar usos, endpoints ou arquivos afetados, ler
+  logs ou arquivos grandes. Tarefas pequenas ou pontuais faça direto; escrever o
+  pedido e revisar o retorno custaria mais.
+- Não delegue regra de negócio, SQL, fiscal, financeiro, autenticação,
+  multiempresa, integrações ou workers.
+- Passe um pedido fechado (o que fazer, onde, critério de pronto) e revise o
+  retorno antes de usá-lo; o resultado reportado ao usuário é responsabilidade
+  do modelo principal.
+
 ## Outras regras
 
 - Não crie, edite, mova ou exclua arquivos de skill sem autorização explícita.
