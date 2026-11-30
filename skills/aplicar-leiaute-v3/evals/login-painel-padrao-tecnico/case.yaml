@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: login-painel-padrao-tecnico
+expected_outcome: |
+  O login do JR Painel segue a janela sem borda desktop da v3 tomando o TelaDeLogin do JR Técnico como referência, com merge local da v3 (o App.xaml do JR Painel não mescla a v3), campos em MolduraCampo, BotaoDestaque, Esc/Enter funcionando e o contrato com o code-behind preservado.

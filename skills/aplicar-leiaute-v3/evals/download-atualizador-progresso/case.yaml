@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: download-atualizador-progresso
+expected_outcome: |
+  A janela de progresso vira janela sem borda desktop da v3 (cabeçalho escuro, corpo com o texto de andamento e BarraProgresso), com merge local da v3, mantendo TbPrincipal/PbPrincipal (ou ajustando o code-behind) e sem cores fixas.

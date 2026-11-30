@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: motivo-venda-operacao
+expected_outcome: |
+  A TelaMotivo vira diálogo do PDV na densidade operação, no molde da TelaDeMotivoDaSangria: cabeçalho escuro com círculo de 46, campo em MolduraCampo de 56, rodapé RodapeJanela com BotaoAcaoSecundaria (ESC) e BotaoAcao simétricos, teclado em Window_PreviewKeyDown, sem mudar o que a tela devolve a quem a abre.
