@@ -3,7 +3,7 @@
 ## Últimas escolhas (sugerir primeiro)
 
 - Quadro: **JR CRONOGRAMA**, em https://trello.com/b/pECBCRSX/jr-cronograma.
-  - Fica em workspace de convidado ("JR PDV Cards"), e o conector não tem acesso. Use o Chrome.
+  - Fica no workspace "JR PDV Cards", em que o usuário é só convidado. Use o Chrome.
 - Lista: **Em Andamento** (card no fim).
 - Etiqueta: **JR PDV NFCe**.
 - Último card: https://trello.com/c/XrozUydg (2026-12-09, branch `feat/restaurante/garcom-padrao-e-ajustes-pos-cupom`).
@@ -15,8 +15,7 @@
 
 ## Membro
 
-- Davy Mendes: `davymendes2`, ARI `ari:cloud:trello::user/6082bfafac32074e2b56a0b6`. Entra sempre.
-- Workspace pessoal acessível pelo conector: `ari:cloud:trello::workspace/6082bfcc0610b43293033ee5` (DavyMendes).
+- Davy Mendes: `davymendes2`. Entra sempre.
 
 ## Produto e versão por repositório
 

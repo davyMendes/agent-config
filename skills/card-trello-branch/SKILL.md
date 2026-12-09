@@ -50,10 +50,7 @@ Numa única chamada, faça até três perguntas: quadro, lista e etiqueta. Em ca
 
 Se também houver telas, pergunte na mesma chamada se quer as imagens e mostre a lista dos `.xaml`.
 
-Descubra se o quadro é acessível pelo conector com `trelloSearch` (search_boards) ou `trelloReadBoard` (get).
-- **Acessível:** a criação vai pela API (`trelloWriteCard`, `trelloWriteChecklist`).
-- **Não acessível**, como o JR CRONOGRAMA, que fica em workspace de convidado: tudo vai pelo Chrome (`references/trello-chrome.md`).
-- **Nos dois casos:** membro e anexos vão sempre pelo Chrome, porque o conector não faz nenhum dos dois.
+Tudo no Trello vai pelo Chrome (`references/trello-chrome.md`). O conector Trello fica desligado por decisão do usuário: não o use nem sugira religá-lo.
 
 ## 3. Telas antes × depois (só se houver `.xaml` e o usuário não recusou)
 
@@ -96,15 +93,10 @@ Termine com uma pergunta só: criar o card assim?
 
 ## 5. Publicar (depois do ok)
 
-- **Pela API** (quadro acessível):
-  1. `trelloWriteCard` create, com `listId`, `name`, `desc` e `pos: "bottom"`.
-  2. `attach_label`.
-  3. `trelloWriteChecklist` create "Testar", depois um `add_item` por fluxo.
-  4. Membro e anexos pelo Chrome.
-- **Pelo Chrome:** siga `references/trello-chrome.md`, na ordem: card, descrição, etiqueta, membro, checklist, anexos.
+Siga `references/trello-chrome.md`, na ordem: card, descrição, etiqueta, membro, checklist, anexos.
 
 ## 6. Conferir e registrar
 
-- **Conferir:** releia o card. Pela API, use `trelloReadCard` get. Pelo Chrome, use `get_page_text` na página do card. Confirme título, descrição, etiqueta, membro, os itens do checklist e o número de anexos. Relate só o que conferiu.
+- **Conferir:** releia o card com `get_page_text` na página dele. Confirme título, descrição, etiqueta, membro, os itens do checklist e o número de anexos. Relate só o que conferiu.
 - **Registrar:** atualize "Últimas escolhas" em `references/destinos.md` com o quadro, a lista e a etiqueta usados, e acrescente IDs novos. Não registre dados de cliente.
 - **Responder:** com o link do card e uma linha por item publicado.
