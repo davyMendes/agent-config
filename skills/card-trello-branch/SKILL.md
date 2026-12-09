@@ -13,6 +13,9 @@ Preferências do usuário (fixas):
 - **Posição:** fim da lista.
 - **Membro:** sempre Davy Mendes (`davymendes2`).
 - **Título:** `<Produto> v<versão> – <resumo curto>`, com no máximo ~90 caracteres. Sem versão no diff: `<Produto> – <resumo>`.
+- **Links:** a primeira linha da descrição traz o link do branch no GitHub e o do PR aberto. Sem PR, vai só o branch.
+- **Datas:** a data de início é a do primeiro commit do branch. Data de entrega só entra se o usuário informar.
+- **Cliente:** perguntar sempre se o card é para um cliente específico. Se for, os dados vão nos campos personalizados do card (Empresa, Contato, Telefone, CNPJ) e o resto na seção "Cliente".
 - **Texto:** para a equipe técnica. Termos do produto (F7, NFC-e, extrato) sim; nomes de classe ou arquivo não.
 - **Fluxos para testar:** checklist do Trello **"Testar"**, um item por fluxo. Não entram na descrição.
 - **Imagens:** só quando o branch alterou `.xaml` de janela ou controle; sem `.xaml`, o card sai só com texto.
@@ -34,21 +37,27 @@ echo "--- commits"; git log --no-merges --format='### %s%n%b' "$mb"..HEAD -- . '
 echo "--- arquivos"; git diff --stat=120 "$mb"..HEAD | tail -40
 echo "--- xaml"; git diff --name-status "$mb"..HEAD -- '*.xaml'
 echo "--- versao"; git diff "$mb"..HEAD -- '*AssemblyInfo.cs' '*Versao.txt' '*.csproj' | grep -E '^[+-].*(AssemblyVersion|Version>|^[+-][0-9]+\.[0-9]+)' || echo "(sem versão no diff)"
+echo "--- inicio"; git log --reverse --format='%cs' "$mb"..HEAD | head -1
+echo "--- links"; echo "branch: $(gh repo view --json url -q .url 2>/dev/null)/tree/$(git branch --show-current)"
+gh pr view --json number,url,state -q '"pr: #\(.number) \(.state) \(.url)"' 2>/dev/null || echo "pr: (nenhum)"
 ```
 
 - O resumo vem do diff `mb..HEAD`. Os corpos dos commits explicam o porquê; use-os.
 - Ignore `docs/`, `.md` de plano e o commit de versão.
 - Alterações não commitadas ficam fora do card. Se houver, avise.
 - O produto e o arquivo de versão de cada repositório estão em `references/destinos.md`.
+- Sem `gh` ou sem remoto no GitHub, monte o link do branch pela URL do `origin`; se não der, pergunte.
 
-## 2. Perguntar o destino (AskUserQuestion, antes do trabalho pesado)
+## 2. Perguntar destino e cliente (AskUserQuestion, antes do trabalho pesado)
 
-Numa única chamada, faça até três perguntas: quadro, lista e etiqueta. Em cada uma:
+Numa única chamada, faça quatro perguntas: quadro, lista, etiqueta e cliente. Nas três primeiras:
 - a primeira opção é a última escolha registrada em `references/destinos.md`, marcada "(Recomendado)";
 - as opções seguintes são alternativas conhecidas do mesmo arquivo;
 - "Other" serve para o resto.
 
-Se também houver telas, pergunte na mesma chamada se quer as imagens e mostre a lista dos `.xaml`.
+Na do cliente, as opções são "Não, uso geral" e "Sim, vou informar", pedindo em "Other" o nome e os dados que devem ir no card.
+
+Se também houver telas, pergunte numa segunda chamada se quer as imagens e mostre a lista dos `.xaml` (a ferramenta aceita até quatro perguntas por chamada).
 
 Tudo no Trello vai pelo Chrome (`references/trello-chrome.md`). O conector Trello fica desligado por decisão do usuário: não o use nem sugira religá-lo.
 
@@ -84,7 +93,7 @@ Use o scratchpad da sessão, em `<scratch>/card-trello/`.
 ## 4. Rascunho para aprovação
 
 Mostre no chat, sem criar nada ainda:
-- destino (quadro, lista, etiqueta e membro) e título;
+- destino (quadro, lista, etiqueta e membro), título e datas;
 - descrição em Markdown, seguindo o modelo de `references/modelo-descricao.md`;
 - itens do checklist "Testar";
 - imagens: envie os PNG com SendUserFile (`display: render`).
@@ -93,10 +102,10 @@ Termine com uma pergunta só: criar o card assim?
 
 ## 5. Publicar (depois do ok)
 
-Siga `references/trello-chrome.md`, na ordem: card, descrição, etiqueta, membro, checklist, anexos.
+Siga `references/trello-chrome.md`, na ordem: card, descrição, etiqueta, membro, datas, cliente (se houver), checklist, anexos.
 
 ## 6. Conferir e registrar
 
-- **Conferir:** releia o card com `get_page_text` na página dele. Confirme título, descrição, etiqueta, membro, os itens do checklist e o número de anexos. Relate só o que conferiu.
+- **Conferir:** releia o card com `get_page_text` na página dele. Confirme título, descrição (com os links), etiqueta, membro, datas, os itens do checklist e o número de anexos. Relate só o que conferiu.
 - **Registrar:** atualize "Últimas escolhas" em `references/destinos.md` com o quadro, a lista e a etiqueta usados, e acrescente IDs novos. Não registre dados de cliente.
 - **Responder:** com o link do card e uma linha por item publicado.

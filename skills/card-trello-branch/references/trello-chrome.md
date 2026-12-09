@@ -37,6 +37,20 @@ Carregue as ferramentas numa única chamada `ToolSearch`:
 3. Pressione `Escape`.
 4. Confira com `javascript_tool`: na seção "Membros" do card, procure `aria-label`/`title` "Davy Mendes (davymendes2)".
 
+## 4b. Datas
+
+1. Clique em **Datas**. Use `read_page` no popover para pegar as refs.
+2. Marque o checkbox "Selecionar data de início" e digite a data do primeiro commit no campo "Data de início" (`D/M/AAAA`), depois `Tab`.
+3. A **data de entrega vem marcada** por padrão. Sem data informada pelo usuário, desmarque "Selecionar data de entrega".
+4. Clique em **Salvar**.
+5. Confira com `javascript_tool`: `fetch('/1/cards/<id>?fields=start,due')` deve trazer `start` e `due: null`.
+
+## 4c. Cliente (só quando o card for para um cliente)
+
+O quadro JR CRONOGRAMA tem campos personalizados no card: Empresa, Telefone, Contato, CNPJ, Status, Situação, Valor, Effort e Versão de Implantação.
+- Preencha Empresa, Contato, Telefone e CNPJ com o que o usuário informou: `find` "Adicionar Empresa...", clique, `type` e `Return`.
+- Não invente dados; campo sem informação fica vazio.
+
 ## 5. Checklist "Testar"
 
 1. Clique em **Checklist**.
