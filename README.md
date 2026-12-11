@@ -20,6 +20,11 @@ Claude Code.
 - `skills/`: cópia canônica das skills pessoais.
 - `claude/statusline-command.sh`: script da statusline do Claude Code,
   referenciado por `statusLine.command` em `~/.claude/settings.json`.
+- `scripts/converter-pdf-markdown.ps1`: converte PDFs (NTs, manuais, leiautes)
+  em Markdown compacto com o Docling, para consulta por agentes com menos
+  tokens. Requer o Docling no venv `%USERPROFILE%\.venvs\docling`
+  (`python -m venv` + `pip install docling`); grava em `docs\` do diretório
+  atual.
 - `src/setup.ts`: instala os links, com dry-run e backup automático.
 - `src/doctor.ts`: valida links, instruções e estrutura das skills.
 - `arquivo/`: subagentes e perfis aposentados (`AGENTES.md`), guardados só para
