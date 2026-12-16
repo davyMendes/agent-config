@@ -6,12 +6,14 @@ Carregue as ferramentas numa única chamada `ToolSearch`:
 - O usuário já está logado no Trello. Se a página pedir login, peça para ele entrar.
 - Use `find` e `ref` em vez de coordenadas sempre que der. O screenshot às vezes trava por timeout; nesse caso, confira por `find`, `get_page_text` ou `javascript_tool`.
 - Agrupe as ações com `browser_batch`.
+- **Confira o foco antes de cada `type`.** Fora de um campo, as letras viram atalhos do Trello (renomeiam, etiquetam e movem o card sob o cursor). Depois de abrir um campo, rode `javascript_tool` com `document.activeElement` e só digite se for o campo esperado. Em sequências (como itens de checklist), ponha entre os `type` uma guarda que lança erro quando o foco muda, para o batch parar: `if(document.activeElement.getAttribute('aria-label')!=='Adicionar um item') throw new Error('foco perdido')`.
+- Se algo escapar, confira em `/1/boards/<id>/actions?since=<ISO>` o que mudou e desfaça antes de seguir.
 
 ## 1. Criar o card no fim da lista
 
 1. `tabs_context_mcp` (`createIfEmpty`), depois `navigate` para a URL do quadro.
 2. `find` "Adicionar um cartão em <Lista>", que é o botão do rodapé da lista e cria o card no fim.
-3. Clique nele, digite o título com `type`, pressione `Return` e depois `Escape`.
+3. Clique nele e espere 1 s. Confira se o foco está no `data-testid="list-card-composer-textarea"`. Só então digite o título com `type`, pressione `Return` e depois `Escape`. Confirme a criação pela API (`/1/boards/<id>/cards`).
 4. `find` o link do card pelo título, depois `scroll_to` e clique para abrir. A URL vira `trello.com/c/<id>/...`.
 
 ## 2. Descrição (Markdown convertido)
