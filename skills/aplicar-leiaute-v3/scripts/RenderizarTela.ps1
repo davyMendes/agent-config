@@ -21,6 +21,9 @@
                  sem ele, mescla v1 e v2 e avisa (telas de biblioteca que abrem dentro de outro app).
     -Preparar    código executado antes de desenhar; $t é a raiz carregada e $janela a janela.
     -SemExemplo  não promove os atributos d:.
+    -Tema        Padrao (paleta da biblioteca, padrão deste script), Claro e/ou Escuro, separados por vírgula.
+                 Claro e Escuro são os temas do JRPDV e geram <Tela>-claro.png e <Tela>-escuro.png.
+    -Cor         cor principal do tema. Padrão: #1976D2, o azul do JRPDV.
 
     Saída: linhas "BIN ..." e "AVISO ...", depois uma por tela: "OK <tela> -> <png>" ou "ERRO <tela>: <causa>".
     Código de saída = número de telas com erro.
@@ -36,6 +39,8 @@ param(
     [string]$Projeto = '',
     [string]$Preparar = '',
     [switch]$SemExemplo,
+    [string[]]$Tema = 'Padrao',
+    [string]$Cor = '#1976D2',
     [int]$Largura = 800,
     [int]$Altura = 600
 )
@@ -50,6 +55,11 @@ if ($PSVersionTable.PSEdition -eq 'Core') {
 # Com -File a lista chega como um texto só: "a.xaml,b.xaml"
 $Tela = @($Tela -split ',' | ForEach-Object { $_.Trim().Trim('"') } | Where-Object { $_ } |
     ForEach-Object { [IO.Path]::GetFullPath($_) })
+
+$Tema = @($Tema -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ } | Select-Object -Unique)
+$temaInvalido = $Tema | Where-Object { $_ -notin 'Padrao', 'Claro', 'Escuro' }
+if ($temaInvalido -or -not $Tema) { Write-Output "ERRO: -Tema aceita Padrao, Claro e Escuro (recebido: $($Tema -join ', '))"; exit 1 }
+if ($Cor -notmatch '^#[0-9A-Fa-f]{6}$') { Write-Output "ERRO: -Cor deve ser #RRGGBB (recebido: $Cor)"; exit 1 }
 
 function Find-Projeto([string]$caminho) {
     $dir = Split-Path -Parent $caminho
@@ -103,7 +113,8 @@ if ([Environment]::Is64BitProcess) {
     if ($arquitetura -eq 'X86') {
         $ps32 = Join-Path $env:WINDIR 'SysWOW64\WindowsPowerShell\v1.0\powershell.exe'
         $argumentos = @('-STA', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $PSCommandPath,
-            '-Tela', ($Tela -join ','), '-Saida', $Saida, '-Bin', $Bin, '-Largura', $Largura, '-Altura', $Altura)
+            '-Tela', ($Tela -join ','), '-Saida', $Saida, '-Bin', $Bin, '-Largura', $Largura, '-Altura', $Altura,
+            '-Tema', ($Tema -join ','), '-Cor', $Cor)
         if ($App) { $argumentos += @('-App', $App) }
         if ($Projeto) { $argumentos += @('-Projeto', $csprojTela.FullName) }
         if ($Preparar) { $argumentos += @('-Preparar', $Preparar) }
@@ -164,6 +175,35 @@ if ($dllUsada -and $dirBiblioteca) {
 
 $application = New-Object System.Windows.Application
 $application.ShutdownMode = 'OnExplicitShutdown'
+
+# Tipos buscados por nome: a biblioteca de um branch sem os temas ainda renderiza na paleta padrão
+$biblioteca = [AppDomain]::CurrentDomain.GetAssemblies() |
+    Where-Object { $_.GetName().Name -eq 'JRControlesPersonalizados' } | Select-Object -First 1
+$tipoTema = if ($biblioteca) { $biblioteca.GetType('JRControlesPersonalizados.v3.Cores.TemaV3') }
+$tipoCalculadora = if ($biblioteca) { $biblioteca.GetType('JRControlesPersonalizados.v3.Cores.CalculadoraDeTemaV3') }
+$metodosDoTema = @{}
+if ($tipoTema -and $tipoCalculadora) {
+    foreach ($modo in 'Claro', 'Escuro') {
+        $metodosDoTema[$modo] = $tipoCalculadora.GetMethod("Tema$modo", [type[]]@([System.Windows.Media.Color]))
+    }
+}
+$temasAusentes = @($Tema | Where-Object { $_ -ne 'Padrao' -and -not $metodosDoTema[$_] })
+if ($temasAusentes) {
+    Write-Output ("AVISO a JRControlesPersonalizados.dll não tem o tema {0}: use um branch da biblioteca com os temas e compile. Seguindo sem ele." -f ($temasAusentes -join ', '))
+    $Tema = @($Tema | Where-Object { $_ -notin $temasAusentes })
+    if (-not $Tema) { $Tema = @('Padrao') }
+}
+
+# As cores são lidas quando a tela carrega: o tema precisa estar definido antes (o -Preparar seria tarde)
+function Set-Tema([string]$modo) {
+    if ($modo -eq 'Padrao') {
+        if ($tipoTema) { [void]$tipoTema.GetMethod('RestaurarPadrao').Invoke($null, @()) }
+        return
+    }
+    $corPrincipal = [System.Windows.Media.ColorConverter]::ConvertFromString($Cor)
+    $paleta = $metodosDoTema[$modo].Invoke($null, [object[]]@($corPrincipal))
+    [void]$tipoTema.GetMethod('Definir').Invoke($null, [object[]]@($paleta))
+}
 
 # Nomes de evento: atributo com um desses nomes e valor de identificador é um handler do code-behind
 $eventos = New-Object 'System.Collections.Generic.HashSet[string]'
@@ -322,10 +362,14 @@ $pastaSaida = if ($umArquivo) { Split-Path -Parent ([IO.Path]::GetFullPath($Said
 [void](New-Item -ItemType Directory -Force $pastaSaida)
 $falhas = 0
 
-foreach ($caminho in $Tela) {
-    $nome = [IO.Path]::GetFileNameWithoutExtension($caminho)
-    $arquivoPng = if ($umArquivo) { $Saida } else { Join-Path $Saida "$nome.png" }
+$itens = foreach ($modo in $Tema) { foreach ($caminho in $Tela) { [pscustomobject]@{ Caminho = $caminho; Tema = $modo } } }
+foreach ($item in $itens) {
+    $caminho = $item.Caminho
+    $sufixo = if ($item.Tema -eq 'Padrao') { '' } else { '-' + $item.Tema.ToLowerInvariant() }
+    $nome = [IO.Path]::GetFileNameWithoutExtension($caminho) + $sufixo
+    $arquivoPng = if ($umArquivo) { [IO.Path]::ChangeExtension($Saida, $null).TrimEnd('.') + "$sufixo.png" } else { Join-Path $Saida "$nome.png" }
     try {
+        Set-Tema $item.Tema
         $doc = Read-Xaml $caminho $assemblyTela
         $larguraDesenho = $doc.DocumentElement.GetAttribute('DesignWidth', $nsDesign)
         $alturaDesenho = $doc.DocumentElement.GetAttribute('DesignHeight', $nsDesign)
