@@ -14,7 +14,9 @@
   tradicional.
 - Para achar definição, usos ou implementações de um símbolo C#, use a
   ferramenta LSP, quando disponível, antes de `grep`; use busca por texto para
-  XAML, SQL e strings.
+  XAML, SQL e strings. Logo após iniciar, o LSP pode devolver uma lista
+  incompleta sem avisar: se vier só a declaração ou menos usos que o esperado,
+  repita a busca depois de cerca de 45 s ou confira com `grep`.
 
 ## Dependências e ferramentas
 
