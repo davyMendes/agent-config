@@ -12,6 +12,9 @@
 - Em .NET Framework: sem Minimal APIs, primary constructors, records, required
   ou outros recursos do .NET 6+; priorize EF6 quando presente e Web API
   tradicional.
+- Para achar definição, usos ou implementações de um símbolo C#, use a
+  ferramenta LSP, quando disponível, antes de `grep`; use busca por texto para
+  XAML, SQL e strings.
 
 ## Dependências e ferramentas
 
