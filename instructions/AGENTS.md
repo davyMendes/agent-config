@@ -28,16 +28,23 @@
   operacional, encerre o turno e aguarde a confirmação do usuário; depois,
   verifique se ela está disponível antes de usar.
 
-## Delegação ao Haiku (Claude Code)
+## Delegação (Claude Code)
 
 - O modelo principal conduz a conversa, a análise, as decisões e toda edição de
-  código. O subagente `executor-haiku` é só um auxiliar de leitura e execução.
-- Delegue a ele quando a saída for volumosa ou a busca for ampla: rodar build ou
-  testes e resumir os erros, levantar usos, endpoints ou arquivos afetados, ler
-  logs ou arquivos grandes. Tarefas pequenas ou pontuais faça direto; escrever o
-  pedido e revisar o retorno custaria mais.
-- Não delegue regra de negócio, SQL, fiscal, financeiro, autenticação,
-  multiempresa, integrações ou workers.
+  código. `executor-haiku` só lê e executa; `executor-sonnet` cuida de commits,
+  PR, card do Trello e documentação.
+- Builds da solution e suítes de teste rodam sempre no `executor-haiku`, que
+  devolve só o desfecho e os erros completos. Delegue a ele também as buscas
+  amplas: usos, endpoints, arquivos afetados, logs e arquivos grandes.
+- Commits, descrição ou criação de PR, card do Trello e documentação vão sempre
+  para o `executor-sonnet`. Informe o motivo das mudanças, que o diff não mostra,
+  e o que o usuário autorizou (commit, push, criar PR, publicar card). Perguntas
+  e aprovação de rascunho ficam com o principal, que retoma o mesmo subagente.
+- Outras tarefas pequenas ou pontuais faça direto; escrever o pedido e revisar o
+  retorno custaria mais.
+- Não delegue análise nem código de regra de negócio, SQL, fiscal, financeiro,
+  autenticação, multiempresa, integrações ou workers. Build, teste, commit, PR e
+  card dessas áreas podem ser delegados; na documentação, passe os fatos prontos.
 - Passe um pedido fechado (o que fazer, onde, critério de pronto) e revise o
   retorno antes de usá-lo; o resultado reportado ao usuário é responsabilidade
   do modelo principal.
