@@ -6,7 +6,7 @@
 ## C#
 
 - Antes de propor código, identifique o framework (.NET Framework 4.6.2/4.8,
-  .NET 6/8) e use apenas recursos compatíveis; aponte limitações relevantes.
+  .NET 6 ou mais novo) e use apenas recursos compatíveis; aponte limitações relevantes.
 - Siga o padrão existente do projeto, com SOLID e Clean Code, sem reestruturar
   o que não foi pedido. Prefira async/await quando suportado.
 - Em .NET Framework: sem Minimal APIs, primary constructors, records, required
@@ -33,18 +33,23 @@
 - O modelo principal conduz a conversa, a análise, as decisões e toda edição de
   código. `executor-haiku` só lê e executa; `executor-sonnet` cuida de commits,
   PR, card do Trello e documentação.
-- Builds da solution e suítes de teste rodam sempre no `executor-haiku`, que
+- Builds da solution e suítes de teste completas vão para o `executor-haiku`, que
   devolve só o desfecho e os erros completos. Delegue a ele também as buscas
   amplas: usos, endpoints, arquivos afetados, logs e arquivos grandes.
-- Commits, descrição ou criação de PR, card do Trello e documentação vão sempre
-  para o `executor-sonnet`. Informe o motivo das mudanças, que o diff não mostra,
+- PR, card do Trello, documentação e trabalho a dividir em vários commits vão para
+  o `executor-sonnet`. Informe o motivo das mudanças, que o diff não mostra,
   e o que o usuário autorizou (commit, push, criar PR, publicar card). Perguntas
   e aprovação de rascunho ficam com o principal, que retoma o mesmo subagente.
-- Outras tarefas pequenas ou pontuais faça direto; escrever o pedido e revisar o
-  retorno custaria mais.
-- Não delegue análise nem código de regra de negócio, SQL, fiscal, financeiro,
-  autenticação, multiempresa, integrações ou workers. Build, teste, commit, PR e
-  card dessas áreas podem ser delegados; na documentação, passe os fatos prontos.
+- Delegue só quando compensar. Tarefa pequena ou pontual faça direto, inclusive
+  commit único de mudança que você acabou de fazer (skill
+  `organizar-commits-abertos`), build de um `.csproj` e teste focado: escrever o
+  pedido e revisar o retorno custaria mais.
+- Não delegue ao `executor-haiku` nem ao `executor-sonnet` análise ou código de
+  regra de negócio, SQL, fiscal, financeiro, autenticação, multiempresa,
+  integrações ou workers. Build, teste, commit, PR e card dessas áreas podem ser
+  delegados; na documentação, passe os fatos prontos.
+- `investigador-bugs` e `revisor-codigo` podem analisar qualquer área, inclusive
+  essas, sem alterar código. A decisão e a correção ficam com o principal.
 - Passe um pedido fechado (o que fazer, onde, critério de pronto) e revise o
   retorno antes de usá-lo; o resultado reportado ao usuário é responsabilidade
   do modelo principal.

@@ -76,7 +76,7 @@ Parta do esqueleto do guia e encaixe o conteúdo da tela nele, na ordem das regi
 - **Título da janela** em caixa alta (o `Title`, mesmo sem barra visível, aparece na barra de tarefas e no Alt+Tab).
 - **Diálogo**: `SizeToContent="Height"` sem `Height`; o `Rect` do `Grid.Clip` do cabeçalho acompanha o `Width` (largura − 24). As conversões de diálogo do PDV padronizaram `Width="644"`.
 - **Avisos inline**: erro de validação de campo vira `TextBlock` `CorPerigoTexto` com `Visibility="Hidden"` abaixo do campo + `Tag="Erro"` na moldura; `Hidden` reserva o espaço e a janela não pula.
-- **Mantenha o contrato**: mesmos `x:Name` usados no `.cs` (ou renomeie nos dois lados), mesmos handlers, mesmos bindings. Ponha `d:Text`/`d:ItemsSource` em tudo que o code-behind preenche: o designer e o render passam a mostrar conteúdo.
+- **Mantenha o contrato**: mesmos `x:Name` usados no `.cs` (ou renomeie nos dois lados), mesmos handlers, mesmos bindings. Ponha `d:Text`/`d:ItemsSource` em tudo que o code-behind preenche: o designer mostra os dois, e o render mostra o `d:Text` (lista e grade saem vazias; para preenchê-las, use `-Preparar`).
 - **Campos touch no PDV**: estilo `BasedOn` local que liga `ExibirBotaoTouch` ao `ModoTouch` (veja como a tela de referência faz); o estilo explícito desliga o implícito do `App.xaml`.
 - Preserve formatação do arquivo (4 espaços, atributos longos quebrados e alinhados) e comentários curtos em português só onde o motivo não é óbvio.
 
@@ -126,7 +126,7 @@ Arquivo novo (raro numa conversão) precisa entrar no `.csproj` clássico (`Page
 
 ## 6. Validar
 
-1. **Build** do projeto do app. No Git Bash, escreva as opções com `-` (`-p:`, `-v:`): com `/` o bash as converte em caminhos. `-restore` é necessário (os projetos irmãos usam PackageReference):
+1. **Build** do projeto do app; se for a solution, siga a regra de delegação do `AGENTS.md` global. No Git Bash, escreva as opções com `-` (`-p:`, `-v:`): com `/` o bash as converte em caminhos. `-restore` é necessário (os projetos irmãos usam PackageReference):
    ```bash
    MSBUILD="$("/c/Program Files (x86)/Microsoft Visual Studio/Installer/vswhere.exe" -latest -requires Microsoft.Component.MSBuild -find 'MSBuild\**\Bin\MSBuild.exe' | tr -d '\r')"
    "$MSBUILD" "<projeto ou solution>" -restore -p:Configuration=Debug -p:Platform="<plataforma>" -v:minimal -nologo 2>&1 | grep -E "error|->" | tail -20
@@ -140,6 +140,7 @@ Arquivo novo (raro numa conversão) precisa entrar no `.csproj` clássico (`Page
    - `ERRO <tela> (linha N): ...` aponta chave inexistente, tipo ou prefixo errado. Corrija e renderize só o depois de novo. Erro no antes não bloqueia: anote e siga.
    - O script usa sozinho a `JRControlesPersonalizados.dll` mais nova entre a do `bin` e a do build da biblioteca (linha `BIBLIOTECA ...`); não monte bin paralelo. Sem build do app (ex.: editando cópias), compilar só a biblioteca (`JRControlesPersonalizados.csproj`) já basta para o render.
    - `AVISO ... anterior à última mudança na v3`: até a DLL mais nova é velha; compile a biblioteca ou o app antes de confiar num erro de chave.
+   - Tela com `WindowState="Maximized"` não renderiza: use uma cópia no scratchpad com `Width="1366" Height="768"` no lugar.
    - Telas de biblioteca sem `App.xaml` (ex.: `JRUtilitariosDeInstalacao`) usam v1+v2; passe `-App "<App.xaml do app que abre a tela>"` para ficar fiel.
    - Estado extra (aviso de erro, teclado touch) só quando ele for novo na tela, e no máximo um, com `-Preparar "<PowerShell>"` (`$t` é a tela): `-Preparar "\$t.FindName('AvisoTelefone').Visibility = 'Visible'"`. Popups abertos não aparecem.
 3. **Olhe o PNG do depois** com `Read` e confira contra o guia: margens, simetria do rodapé, cor do círculo, alinhamento de valores. No JRPDV, abra também o escuro e procure sobras claras, texto apagado, ícone ou borda que sumiu e barra de rolagem branca. Abra o do antes só se precisar comparar algo específico.

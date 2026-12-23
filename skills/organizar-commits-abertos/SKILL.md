@@ -61,7 +61,7 @@ Para cada grupo:
 1. Adicione somente os caminhos ou hunks planejados. Evite `git add .`, `git add -A` sem caminhos e globais equivalentes.
 2. Revise `git diff --cached --stat` e o diff staged completo.
 3. Confirme que o indice contem apenas a unidade planejada e execute `git diff --cached --check`.
-4. Siga o formato predominante do repositorio. Quando ele usar emojis, use um unico emoji no inicio do titulo, escolhido pelo efeito principal. Quando adotar Conventional Commits, use `tipo(escopo): descricao` sem acrescentar emoji antes do tipo. Se nao houver padrao, prefira Conventional Commits.
+4. Siga o formato predominante do repositorio. Quando ele usar emojis, use um unico emoji no inicio do titulo, escolhido pelo efeito principal. Quando adotar Conventional Commits, use `tipo(escopo): descricao` e so ponha emoji antes do tipo nos casos em que o historico recente ou o `AGENTS.md` do repositorio fizer isso. Se nao houver padrao, prefira Conventional Commits.
 5. Escreva o titulo em portugues com uma acao e um resultado concreto no dominio; inclua o objeto ou a condicao afetada quando isso distinguir o commit. Prefira `🐛 corrige persistencia da gorjeta no pedido` a `🐛 altera MesaServico`. Evite titulos que apenas nomeiem arquivos, camadas ou "ajustes".
 6. Para mudancas nao triviais, acrescente um corpo curto que explique o comportamento anterior, o novo comportamento e a motivacao. Cite detalhes tecnicos que ajudem a revisar, como endpoint, tabela ou restricao de compatibilidade. Se o corpo precisar enumerar varios resultados independentes, volte ao plano e divida o commit. Nao repita o titulo, a lista completa de arquivos nem estatisticas do diff.
 7. Revise a mensagem completa junto com o diff staged antes de criar o commit.
