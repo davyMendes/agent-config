@@ -32,10 +32,13 @@
 
 - O modelo principal conduz a conversa, a análise, as decisões e toda edição de
   código. `executor-haiku` só lê e executa; `executor-sonnet` cuida de commits,
-  PR, card do Trello e documentação.
+  PR, card do Trello e documentação. Skill pedida pelo usuário que delega a
+  subagentes (`firebase-crashlytics-fix`, `code-quality-review`) segue o fluxo
+  dela; o principal revisa e integra o resultado.
 - Builds da solution e suítes de teste completas vão para o `executor-haiku`, que
-  devolve só o desfecho e os erros completos. Delegue a ele também as buscas
-  amplas: usos, endpoints, arquivos afetados, logs e arquivos grandes.
+  devolve só o desfecho e os erros completos. Delegue a ele também a leitura
+  de logs e arquivos grandes. Buscas amplas no código (usos, endpoints, arquivos
+  afetados) vão para o `Explore`.
 - PR, card do Trello, documentação e trabalho a dividir em vários commits vão para
   o `executor-sonnet`. Informe o motivo das mudanças, que o diff não mostra,
   e o que o usuário autorizou (commit, push, criar PR, publicar card). Perguntas
@@ -56,7 +59,9 @@
 
 ## Outras regras
 
-- Não crie, edite, mova ou exclua arquivos de skill sem autorização explícita.
+- Não crie, edite, mova ou exclua arquivos de skill sem autorização explícita,
+  exceto o registro que a própria skill em uso manda fazer nos seus arquivos de
+  referência (ex.: `destinos.md` da `card-trello-branch`).
 - Nunca faça commit direto em `main` ou `master`, em nenhum projeto, sem
   confirmação explícita do usuário; antes de commitar, confira a branch atual e,
   se for uma delas, crie uma branch nova e informe o nome.

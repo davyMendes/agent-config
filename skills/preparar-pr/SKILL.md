@@ -77,7 +77,7 @@ Use o tipo principal do PR, o mesmo do emoji do título, e só labels que existe
 | Tipo | Label |
 |---|---|
 | 🐛 correção | `bug` |
-| ✨ funcionalidade, 🆙 melhoria, ⚡ desempenho | `enhancement` |
+| ✨ funcionalidade, 🆙 melhoria, 🐎 desempenho | `enhancement` |
 | PR só de documentação | `documentation` |
 
 - Se o repositório tiver uma label própria mais específica para o assunto, prefira-a.
@@ -89,7 +89,7 @@ Use o tipo principal do PR, o mesmo do emoji do título, e só labels que existe
 
 Títulos amigáveis e com emoji, no padrão gitmoji do repositório:
 
-- **Título do PR**: `# <emoji> <resultado em linguagem de negócio> - v<versão>`, curto e sem nome de classe. Emoji pelo tipo principal: 🐛 correção, ✨ funcionalidade nova, 🆙 melhoria/atualização, ⚡ desempenho, 🔒 segurança, ♻️ refatoração. Ex.: `# 🐛 Pedido do iFood não é mais gravado sem itens - v3.14.16`.
+- **Título do PR**: `# <emoji> <resultado em linguagem de negócio> - v<versão>`, curto e sem nome de classe. Emoji pelo tipo principal: 🐛 correção, ✨ funcionalidade nova, 🆙 melhoria/atualização, 🐎 desempenho, 🔒 segurança, 🔨 refatoração. Ex.: `# 🐛 Pedido do iFood não é mais gravado sem itens - v3.14.16`.
 - **Seções**: `## 📋 Resumo`, `## 🔧 Principais alterações`, `## 🏷️ Versionamento`, `## ✅ Validações realizadas`, `## ⚠️ Pontos de atenção`.
 - **Subtítulos** em Principais alterações: `### <emoji> <tema>` com emoji do assunto (ex.: 🍕 pedido, 🛵 iFood, 🗃️ banco/log, 🛠️ desenvolvimento).
 - Um emoji por título; não use emojis no meio das frases.

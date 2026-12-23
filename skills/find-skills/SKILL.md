@@ -21,6 +21,6 @@ Do not install anything. Return recommendations only; the main conversation asks
 4. For at most 3 distinct repos among the finalists, run one command each:
    `gh api repos/<owner>/<repo> --jq '{stars: .stargazers_count, updated: .pushed_at}'`
    Do not fetch skills.sh, READMEs or SKILL.md files.
-5. Reply with at most 5 options, each: name, one-line purpose, installs, source repo (stars, last update), install command `npx skills add <owner/repo@skill> -g -y` and link `https://skills.sh/<owner>/<repo>/<skill>`. If the repo is a Claude Code plugin marketplace, give `/plugin marketplace add <owner/repo>` instead.
+5. Reply with at most 5 options, each: name, one-line purpose, installs, source repo (stars, last update), install command `bunx skills add <owner/repo@skill> -g -a codex -a claude-code -y` and link `https://skills.sh/<owner>/<repo>/<skill>`. If the repo is a Claude Code plugin marketplace, give `/plugin marketplace add <owner/repo>` instead.
 
 If nothing relevant is found, say so in one line.
