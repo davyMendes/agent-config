@@ -157,4 +157,4 @@ Feche com:
 - cores que continuam fora do tema (conversores, imagens, controles da v1/v2) e por quê;
 - bugs encontrados e não corrigidos (arquivo:linha) e divergências entre a referência e o guia;
 - caminho dos PNGs gerados;
-- sugestão de commit no padrão do repositório: `🎨 style(<escopo>): aplica o leiaute v3 na tela de <nome>`, com o corpo descrevendo o resultado visual. Não faça commit sem pedido; nunca em `main`/`master`.
+- sugestão de commit no padrão do repositório: `style(<escopo>): 🎨 aplica o leiaute v3 na tela de <nome>`, com o corpo descrevendo o resultado visual. Não faça commit sem pedido; nunca em `main`/`master`.
